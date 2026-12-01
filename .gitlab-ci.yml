@@ -134,6 +134,30 @@ build_container_scanning:
   dependencies:
     - build_image
 
+sbom_image:
+  stage: scanimage
+  rules:
+    - if: $CI_COMMIT_TAG
+  tags:
+    - teampunkt
+  image:
+    name: $TRIVY_IMAGE
+    entrypoint: [""]
+  variables:
+    GIT_STRATEGY: none
+    TRIVY_USERNAME: "$CI_REGISTRY_USER"
+    TRIVY_PASSWORD: "$CI_REGISTRY_PASSWORD"
+    TRIVY_AUTH_URL: "$CI_REGISTRY"
+  dependencies:
+    - build_image
+  script:
+    - trivy image --format cyclonedx --output "$CI_PROJECT_DIR/sbom-image.cdx.json" "$RELEASE_IMAGE_NAME"
+  artifacts:
+    when: always
+    paths:
+      - sbom-image.cdx.json
+    expire_in: 30 days
+
 # Requires CI/CD variable PROJECT_ACCESS_TOKEN (scope: write_repository)
 scheduled_vuln_check:
   stage: scanimage
