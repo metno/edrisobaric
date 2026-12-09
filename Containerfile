@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 ARG UID=10000
 ARG PYTHON=3.14
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.5-debian@sha256:477cd3e9492fa6199f4d524198fa75ec03f1c7a64c566cdc7e05fe290042fa3a /usr/local/bin/uv /usr/local/bin/uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af /uv /uvx /bin/
 
 # Install libeccodes-dev
 RUN apt-get update && \
