@@ -1,0 +1,13 @@
+lockfile_version: '1'
+generated_at: '2026-06-29T14:42:47.547795+00:00'
+apm_version: 0.21.0
+dependencies:
+- repo_url: met/svc/kiass/common
+  host: gitlab.met.no
+  resolved_commit: 86378d574bef2ba0c633ad0df671126e588a2dd8
+  package_type: apm_package
+  deployed_files:
+  - .github/instructions/security.instructions.md
+  deployed_file_hashes:
+    .github/instructions/security.instructions.md: sha256:fd98db94eae12b733cfccc021424a4b4c2458c5a6e49e9e51dbea69fb46723e6
+  content_hash: sha256:3146c06408036f8b2a54a09cd8ddd4890b6d8c0cdf6820bb6778001009b13ac3

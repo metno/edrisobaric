@@ -1,0 +1,12 @@
+name: edr-isobaric
+version: 1.0.0
+description: APM project for edr-isobaric
+author: Lars Falk-Petersen
+targets:
+- copilot
+dependencies:
+  apm:
+  - gitlab.met.no/met/svc/kiass/common
+  mcp: []
+includes: auto
+scripts: {}
