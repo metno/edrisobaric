@@ -35,7 +35,7 @@ COPY edriso/ ./edriso/
 RUN --mount=type=cache,target=/home/edriso/.cache/uv,uid=$UID \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv python install $PYTHON && \
-    uv venv && \
+    uv venv --link-mode=copy && \
     uv sync --frozen --compile-bytecode
 
 EXPOSE 5000
