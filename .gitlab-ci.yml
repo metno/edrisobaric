@@ -11,7 +11,7 @@ variables:
   # UID to match k8s
   K8SUID: 17313
   BASE_IMAGE: registry.met.no/baseimg/ubuntu:26.04
-  TRIVY_IMAGE: docker.io/aquasec/trivy:0.69.3@sha256:7228e304ae0f610a1fad937baa463598cadac0c2ac4027cc68f3a8b997115689
+  TRIVY_IMAGE: docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 
 default:
   image:
@@ -20,7 +20,7 @@ default:
 
 unittests:
   stage: unittests
-  image: python:3.13-slim
+  image: python:3.14-slim
   script:
     - apt update
     - apt install -y libeccodes-dev
