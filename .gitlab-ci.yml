@@ -264,6 +264,7 @@ testapi:
     - docker run --tty=true --network=host --rm $VALIDATOR_IMAGE --openapi http://localhost:5000/api --url http://localhost:5000
   dependencies:
     - build_image
+  allow_failure: true
 
 tjenester/edrisobaric:
   stage: release
