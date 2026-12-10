@@ -29,15 +29,14 @@ ENV PATH=/home/edriso/.local/bin:$PATH
 # Set workdir and install app with requirements.
 WORKDIR /app
 
-COPY favicon.ico uv.lock ./
+COPY favicon.ico pyproject.toml uv.lock ./
 COPY edriso/ ./edriso/
 
 RUN --mount=type=cache,target=/home/edriso/.cache/uv,uid=$UID \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv python install $PYTHON && \
     uv venv --link-mode=copy && \
-    uv sync --frozen --compile-bytecode
+    uv sync --frozen --compile-bytecode --link-mode=copy
 
 EXPOSE 5000
-ENTRYPOINT ["/usr/bin/uv", "run", "--no-cache", "/app/edriso/app.py", "--bind_host", "0.0.0.0"]
+ENTRYPOINT ["/usr/bin/uv", "run", "--frozen", "--no-sync", "--no-cache", "/app/edriso/app.py", "--bind_host", "0.0.0.0"]
 CMD [ "--data_path", "/tmp" ]
